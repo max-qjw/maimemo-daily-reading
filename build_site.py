@@ -103,6 +103,19 @@ def parse_sevenfive(body: str):
     }
 
 
+def render_blanks(answer: str) -> str:
+    """按答案里的空号生成填空输入框，框数永远与题目数一致。"""
+    nums = []
+    for part in answer.split(","):
+        n = part.split("-")[0].strip()
+        if n.isdigit():
+            nums.append(int(n))
+    nums = sorted(set(nums))
+    return " ".join(
+        f'{n}.<input maxlength="2" class="blank" data-n="{n}">' for n in nums
+    )
+
+
 def parse_translation(body: str):
     m = re.search(r"<!--\s*TRANS:\s*(.+?)\s*-->", body, re.S)
     orig = re.search(r"\*\*原句\*\*[：:]\s*(.+)", body)
@@ -300,7 +313,7 @@ def render_article(a: dict) -> str:
       <div class="quiz multi" data-answer="{html_mod.escape(q['answer'])}" data-analysis="{html_mod.escape(q['analysis'])}">
         <p class="stem">{html_mod.escape(q['stem'])}</p>
         {opts}
-        <div class="blank-inputs">1.<input maxlength="2" class="blank" data-n="1"> 2.<input maxlength="2" class="blank" data-n="2"> 3.<input maxlength="2" class="blank" data-n="3"> 4.<input maxlength="2" class="blank" data-n="4"> 5.<input maxlength="2" class="blank" data-n="5"></div>
+        <div class="blank-inputs">{render_blanks(q['answer'])}</div>
         <button class="check-btn" onclick="checkSevenFive(this)">提交答案</button>
         <div class="quiz-result"></div>
       </div>""")

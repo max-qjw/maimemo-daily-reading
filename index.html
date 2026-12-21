@@ -6,270 +6,375 @@
 <title>墨墨每日阅读 · 六级/考研</title>
 <style>
 :root{
-  --bg:#f5f6f8; --card:#ffffff; --ink:#1f2733; --muted:#6b7684;
-  --line:#e6e9ee; --accent:#c0392b; --accent-soft:#fdecea; --brand:#2c3e50;
-  --brand2:#34495e; --code:#f2f4f7;
+  --bg:#f5f6f8; --card:#fff; --ink:#1f2733; --muted:#6b7684; --line:#e6e9ee;
+  --accent:#c0392b; --accent-soft:#fdecea; --brand:#2c3e50; --brand2:#34495e;
+  --ok:#1e8449; --ok-soft:#e8f6ee; --blue:#2471a3; --blue-soft:#eaf2f8; --gold:#b7950b;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-  line-height:1.75;font-size:16px}
-.wrap{max-width:860px;margin:0 auto;padding:0 20px 60px}
-header.top{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;
-  padding:38px 20px 30px;border-radius:0 0 18px 18px;box-shadow:0 6px 20px rgba(44,62,80,.15)}
-header.top .inner{max-width:860px;margin:0 auto}
-header.top h1{margin:0;font-size:26px;letter-spacing:.5px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 70px}
+header.top{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:34px 20px 26px;border-radius:0 0 18px 18px;box-shadow:0 6px 20px rgba(44,62,80,.15)}
+header.top .inner{max-width:900px;margin:0 auto}
+header.top h1{margin:0;font-size:25px;letter-spacing:.5px}
 header.top p{margin:8px 0 0;opacity:.85;font-size:14px}
-.stat-bar{margin-top:18px;display:flex;gap:18px;flex-wrap:wrap;font-size:13px;opacity:.9}
+.stat-bar{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
 .stat-bar span{background:rgba(255,255,255,.12);padding:4px 12px;border-radius:20px}
-nav.toc{margin:24px 0 8px;display:flex;gap:8px;flex-wrap:wrap}
-nav.toc a{color:var(--brand);text-decoration:none;font-size:13px;background:var(--card);
-  border:1px solid var(--line);padding:6px 12px;border-radius:20px;transition:.2s}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 8px}
+.dash-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.dash-card .k{font-size:12px;color:var(--muted)}
+.dash-card .v{font-size:24px;font-weight:700;color:var(--brand);margin-top:2px}
+.dash-card .v small{font-size:13px;color:var(--muted);font-weight:400}
+.heat-title{font-size:13px;color:var(--muted);margin:14px 0 6px}
+.heat{display:flex;gap:3px;flex-wrap:wrap}
+.heat i{width:13px;height:13px;border-radius:3px;background:#e8ebef;display:block;cursor:default}
+.heat i.l1{background:#c8e6c9}.heat i.l2{background:#81c784}.heat i.l3{background:#4caf50}.heat i.l4{background:#2e7d32}
+.wordlist-box{background:var(--blue-soft);border:1px solid #cfe2f3;border-radius:12px;padding:12px 16px;margin:14px 0;font-size:13px}
+.wordlist-box .words{color:var(--blue);font-weight:600;margin:6px 0}
+.wordlist-box button{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;font-size:13px}
+.wordlist-box button:hover{background:#1a5276}
+nav.toc{margin:20px 0 8px;display:flex;gap:8px;flex-wrap:wrap}
+nav.toc a{color:var(--brand);text-decoration:none;font-size:13px;background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:20px;transition:.2s}
 nav.toc a:hover{border-color:var(--accent);color:var(--accent)}
-article.post{background:var(--card);border:1px solid var(--line);border-radius:14px;
-  padding:28px 30px;margin-top:22px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
-article.post .meta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;
-  border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:20px}
-article.post .meta .date{font-size:20px;font-weight:700;color:var(--brand)}
-article.post .meta .tag{font-size:12px;color:var(--muted);background:var(--bg);
-  padding:3px 10px;border-radius:12px}
-article.post h2{font-size:21px;color:var(--brand);margin:26px 0 12px;
-  padding-left:12px;border-left:4px solid var(--accent)}
+article.post{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 30px;margin-top:20px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+article.post .meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
+article.post .meta .date{font-size:19px;font-weight:700;color:var(--brand)}
+.tag{font-size:12px;color:var(--muted);background:var(--bg);padding:3px 10px;border-radius:12px}
+.tag.diff-hard{background:var(--accent-soft);color:var(--accent)}
+.tag.diff-mid{background:var(--blue-soft);color:var(--blue)}
+.audio-bar{display:flex;align-items:center;gap:12px;background:var(--accent-soft);border-radius:10px;padding:10px 14px;margin-bottom:16px}
+.play-btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:7px 16px;cursor:pointer;font-size:14px;font-weight:600}
+.play-btn:hover{background:#a93226}
+.audio-hint{font-size:12px;color:var(--muted)}
+article.post h2{font-size:19px;color:var(--brand);margin:26px 0 12px;padding-left:12px;border-left:4px solid var(--accent)}
+.h2-tip{font-size:12px;color:var(--muted);font-weight:400;margin-left:8px}
 article.post p{margin:12px 0}
-strong.hit{color:var(--accent);background:var(--accent-soft);
-  padding:0 3px;border-radius:3px;font-weight:700}
-table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
-th,td{border:1px solid var(--line);padding:8px 11px;text-align:left}
-th{background:var(--brand);color:#fff;font-weight:600}
+.body.english p{font-size:16px;line-height:1.9}
+strong.hit{color:var(--accent);background:var(--accent-soft);padding:0 3px;border-radius:3px;cursor:pointer;border-bottom:1px dashed var(--accent)}
+.word{color:var(--blue);cursor:pointer;font-weight:600}
+.word:hover{text-decoration:underline}
+.add-btn{background:var(--ok-soft);color:var(--ok);border:0;border-radius:5px;cursor:pointer;margin-left:4px;font-size:13px;padding:0 6px}
+.add-btn.added{background:var(--ok);color:#fff}
+.fold{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:16px 0}
+.fold summary{cursor:pointer;font-weight:600;color:var(--brand)}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:13px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--brand);color:#fff;font-weight:600;white-space:nowrap}
 tr:nth-child(even) td{background:#fafbfc}
-td:first-child{font-weight:600;color:var(--accent)}
-code{background:var(--code);padding:2px 6px;border-radius:4px;font-size:13px}
-details{background:var(--bg);border:1px solid var(--line);border-radius:10px;
-  padding:10px 16px;margin:16px 0}
-details summary{cursor:pointer;font-weight:600;color:var(--brand)}
-ol,ul{padding-left:24px}
+td:first-child{white-space:nowrap}
+code{background:var(--code,#f2f4f7);padding:2px 6px;border-radius:4px;font-size:12px}
+.patterns blockquote{border-left:3px solid var(--gold);background:#fdf9e8;margin:10px 0;padding:8px 14px;color:#5d4d00}
+.quiz{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.quiz .stem{font-weight:600;margin-bottom:10px}
+.opt{display:block;padding:7px 12px;margin:5px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:#fff;transition:.15s}
+.opt:hover{border-color:var(--blue)}
+.opt.correct{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--accent-soft);border-color:var(--accent)}
+.quiz-result{margin-top:10px;font-size:14px;display:none}
+.quiz-result.show{display:block;padding:10px 14px;border-radius:8px;background:var(--blue-soft);color:#1a5276}
+.quiz-result .verdict{font-weight:700}
+.blank-inputs{margin:12px 0}
+.blank{width:36px;padding:4px;border:1px solid var(--line);border-radius:6px;text-align:center;text-transform:uppercase}
+.check-btn{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:7px 16px;cursor:pointer}
+.trans-ex .orig{background:var(--bg);padding:12px 16px;border-radius:8px;font-style:italic}
+.mytrans{width:100%;min-height:90px;padding:10px;border:1px solid var(--line);border-radius:8px;margin:10px 0;font-family:inherit;font-size:14px}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#2c3e50;color:#fff;padding:10px 20px;border-radius:24px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:99}
+.toast.show{opacity:1}
 footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px}
-@media(max-width:600px){article.post{padding:20px 18px}header.top h1{font-size:22px}}
+@media(max-width:600px){article.post{padding:20px 16px}header.top h1{font-size:21px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="inner">
   <h1>墨墨每日阅读</h1>
-  <p>每天自动读取墨墨背单词的复习词与新词，生成六级 / 考研风格英语阅读文章</p>
-  <div class="stat-bar">
-    <span>共 1 篇</span>
-    <span>最新 2026-12-20</span>
-    <span>每日 08:00 自动更新</span>
-  </div>
+  <p>每天自动读取墨墨背单词的复习词与新词，生成六级 / 考研风格英语阅读文章 · 听说读写练一体</p>
+  <div class="stat-bar"><span>共 2 篇</span><span>最新 2026-12-21</span><span>每日 08:00 自动更新</span></div>
 </div></header>
 <div class="wrap">
-  <nav class="toc"><a href="#post-2026-12-20">2026-12-20</a></nav>
   
-    <article class="post" id="post-2026-12-20">
+    <div class="dash">
+      <div class="dash-card"><div class="k">文章总数</div><div class="v">2 <small>篇</small></div></div>
+      <div class="dash-card"><div class="k">累计词汇</div><div class="v">30 <small>词</small></div></div>
+      <div class="dash-card"><div class="k">最近更新</div><div class="v" style="font-size:16px">2026-12-21</div></div>
+      <div class="dash-card"><div class="k">今日正确率</div><div class="v" id="acc-val">— <small>答题后显示</small></div></div>
+    </div>
+    <div class="heat-title">学习打卡（有答题记录的天数会点亮）</div>
+    <div class="heat" id="heatmap"></div>
+    <div class="wordlist-box">
+      <div>📌 <b>错词复习清单</b>：点文章词汇表里的 ＋ 把没记住的词加入这里。</div>
+      <div class="words" id="wordlist">（空）</div>
+      <button onclick="copyWordlist()">复制清单，发给助手加回墨墨</button>
+      <button onclick="clearWordlist()" style="background:#95a5a6">清空</button>
+    </div>
+    <div class="wordlist-box" style="background:var(--accent-soft);border-color:#f5c6c2">
+      <div>📕 <b>错题本</b>：<span id="wrong-count">0</span> 道错题已记录。点错过的题会在这里累计。</div>
+      <button onclick="clearWrong()" style="background:var(--accent)">清空错题本</button>
+    </div>
+    
+  <nav class="toc"><a href="#post-2026-12-21">2026-12-21</a>
+<a href="#post-2026-12-20">2026-12-20</a></nav>
+  
+    <article class="post" id="post-2026-12-21" data-date="2026-12-21">
+      <div class="meta">
+        <span class="date">2026-12-21</span>
+        <span class="tag">六级 / 考研阅读 · 议论文</span>
+        <span class="tag diff-hard">难度 4/5（含多个顽固词，重点强化）</span>
+        <span class="tag">复习词 20 · 新词 15</span>
+      </div>
+      <div class="audio-bar">
+        <button class="play-btn" onclick="toggleAudio(this,'2026-12-21')">▶ 播放朗读</button>
+        <span class="audio-hint">听两遍再跟读，效果更好</span>
+      </div>
+      <div class="body english" data-date="2026-12-21"><p>The way people <strong class="hit" onclick="hitWord(this)" title="点击发音">negotiate</strong> and communicate in organizations arguably matters as much as what they actually produce. A simple <strong class="hit" onclick="hitWord(this)" title="点击发音">verbal</strong> agreement can often <strong class="hit" onclick="hitWord(this)" title="点击发音">convey</strong> more trust than a lengthy contract, yet many employees still <strong class="hit" onclick="hitWord(this)" title="点击发音">resort</strong> to formal emails when a brief conversation would resolve matters faster. This gap between intention and expression can <strong class="hit" onclick="hitWord(this)" title="点击发音">shake</strong> the foundation of even a well-run team.</p>
+<p>Researchers who <strong class="hit" onclick="hitWord(this)" title="点击发音">dig</strong> into workplace dynamics have found that the values of an organization are <strong class="hit" onclick="hitWord(this)" title="点击发音">embed</strong>ded in its smallest habits — how meetings open, how feedback is requested, and how credit is shared. These subtle signals <strong class="hit" onclick="hitWord(this)" title="点击发音">govern</strong> behavior more powerfully than any handbook. When leaders <strong class="hit" onclick="hitWord(this)" title="点击发音">exert</strong> real effort to listen, others <strong class="hit" onclick="hitWord(this)" title="点击发音">perceive</strong> the environment as fair, and their <strong class="hit" onclick="hitWord(this)" title="点击发音">engagement</strong> rises. Perception, in this sense, becomes a self-fulfilling reality.</p>
+<p>Technology now <strong class="hit" onclick="hitWord(this)" title="点击发音">operates</strong> as a silent partner in daily <strong class="hit" onclick="hitWord(this)" title="点击发音">operation</strong>. An algorithm <strong class="hit" onclick="hitWord(this)" title="点击发音">functions</strong> as a decision-maker, and the human <strong class="hit" onclick="hitWord(this)" title="点击发音">operator</strong> must understand its limits. A growing <strong class="hit" onclick="hitWord(this)" title="点击发音">movement</strong> encourages every <strong class="hit" onclick="hitWord(this)" title="点击发音">participant</strong> to <strong class="hit" onclick="hitWord(this)" title="点击发音">participate</strong> in decisions that affect them, because genuine <strong class="hit" onclick="hitWord(this)" title="点击发音">participation</strong> improves outcomes. Companies that <strong class="hit" onclick="hitWord(this)" title="点击发音">implement</strong> such policies often <strong class="hit" onclick="hitWord(this)" title="点击发音">undertake</strong> long-term reforms rather than seeking quick <strong class="hit" onclick="hitWord(this)" title="点击发音">remedies</strong>.</p>
+<p>Critics warn that excessive monitoring can slide into the <strong class="hit" onclick="hitWord(this)" title="点击发音">exploitation</strong> of attention. They <strong class="hit" onclick="hitWord(this)" title="点击发音">appeal</strong> to employers to <strong class="hit" onclick="hitWord(this)" title="点击发音">apply</strong> judgment rather than rules alone. When problems <strong class="hit" onclick="hitWord(this)" title="点击发音">bang</strong> on the door of management, the best response is to <strong class="hit" onclick="hitWord(this)" title="点击发音">tackle</strong> them directly. Ideas that once seemed radical now <strong class="hit" onclick="hitWord(this)" title="点击发音">repeat</strong> themselves across industries — a reminder that progress often returns to old wisdom, newly understood.</p>
+<hr /></div>
+
+      <details class="fold"><summary>参考译文（先自己译，再对照）</summary>
+        <div class="body"><p>在组织中，人们<strong>谈判</strong>与沟通的方式，可以说与其实际产出同样重要。一个简单的<strong>口头</strong>协议，往往比一份冗长的合同更能<strong>传达</strong>信任；然而当简短对话就能更快解决问题时，许多员工仍<strong>诉诸</strong>正式邮件。意图与表达之间的这种落差，甚至会<strong>动摇</strong>一个运转良好的团队的基础。</p>
+<p>深入<strong>挖掘</strong>职场动态的研究者发现，一个组织的价值观<strong>根植</strong>于其最细微的习惯之中——会议如何开场、反馈如何被请求、功劳如何分配。这些微妙的信号比任何手册都更有力地<strong>支配</strong>着行为。当领导者<strong>付出</strong>真正的努力去倾听时，他人便<strong>感知</strong>到环境是公平的，其<strong>参与度</strong>随之提升。从这个意义上说，认知成为一种自我实现的现实。</p>
+<p>技术如今在日常<strong>运营</strong>中<strong>运作</strong>如一个沉默的伙伴。算法<strong>发挥</strong>决策者的<strong>功能</strong>，而人类<strong>操作者</strong>必须理解其局限。一场日益壮大的<strong>运动</strong>鼓励每位<strong>参与者</strong><strong>参与</strong>影响自身的决策，因为真正的<strong>参与</strong>能改善结果。<strong>实施</strong>此类政策的公司往往<strong>承担</strong>长期改革，而非寻求权宜之<strong>补救</strong>。</p>
+<p>批评者警告，过度的监控可能滑向对注意力的<strong>剥削</strong>。他们<strong>呼吁</strong>雇主<strong>运用</strong>判断力，而非仅仅依赖规则。当问题<strong>敲响</strong>管理层的大门时，最好的回应是直接<strong>应对</strong>它们。曾被视为激进的理念如今在各行业<strong>反复</strong>出现——这提醒我们，进步往往回归被重新理解的古老智慧。</p>
+<hr /></div>
+      </details>
+      <h2>核心词汇 <span class="h2-tip">点单词发音 · 点＋加入复习清单</span></h2>
+      <div class="table-wrap"><table class="vocab">
+        <thead><tr><th>单词</th><th>释义</th><th>文中用法</th><th>熟词僻义</th><th>词根词缀</th></tr></thead>
+        <tbody><tr><td><span class="word" onclick="speak('arguably')" title="点击发音">arguably 🔊</span><button class="add-btn" onclick="addWord('arguably',this)" title="加入错词清单">＋</button></td><td>adv. 可以说</td><td>arguably matters as much</td><td>—</td><td>argue（争论）+ -ably</td></tr><tr><td><span class="word" onclick="speak('negotiate')" title="点击发音">negotiate 🔊</span><button class="add-btn" onclick="addWord('negotiate',this)" title="加入错词清单">＋</button></td><td>v. 谈判，协商</td><td>negotiate terms</td><td>成功做成（negotiate a deal）</td><td>neg-（否定）+ -oti（闲暇）</td></tr><tr><td><span class="word" onclick="speak('verbal')" title="点击发音">verbal 🔊</span><button class="add-btn" onclick="addWord('verbal',this)" title="加入错词清单">＋</button></td><td>adj. 口头的</td><td>a verbal agreement</td><td>言语的（verbal abuse）</td><td>verb（词语）+ -al</td></tr><tr><td><span class="word" onclick="speak('convey')" title="点击发音">convey 🔊</span><button class="add-btn" onclick="addWord('convey',this)" title="加入错词清单">＋</button></td><td>v. 传达</td><td>convey more trust</td><td>运送（convey goods）</td><td>con-（共同）+ vey（路）</td></tr><tr><td><span class="word" onclick="speak('resort')" title="点击发音">resort 🔊</span><button class="add-btn" onclick="addWord('resort',this)" title="加入错词清单">＋</button></td><td>v. 诉诸</td><td>resort to formal emails</td><td>n. 度假胜地（a ski resort）</td><td>re-（回）+ sort（出去）</td></tr><tr><td><span class="word" onclick="speak('shake')" title="点击发音">shake 🔊</span><button class="add-btn" onclick="addWord('shake',this)" title="加入错词清单">＋</button></td><td>v. 动摇，震动</td><td>shake the foundation</td><td>握手（shake hands）</td><td>—</td></tr><tr><td><span class="word" onclick="speak('dig')" title="点击发音">dig 🔊</span><button class="add-btn" onclick="addWord('dig',this)" title="加入错词清单">＋</button></td><td>v. 挖掘，钻研</td><td>dig into dynamics</td><td>挖苦（dig at sb）</td><td>—</td></tr><tr><td><span class="word" onclick="speak('embed')" title="点击发音">embed 🔊</span><button class="add-btn" onclick="addWord('embed',this)" title="加入错词清单">＋</button></td><td>v. 使根植，嵌入</td><td>embedded in habits</td><td>—</td><td>em-（进入）+ bed（床）</td></tr><tr><td><span class="word" onclick="speak('govern')" title="点击发音">govern 🔊</span><button class="add-btn" onclick="addWord('govern',this)" title="加入错词清单">＋</button></td><td>v. 支配，治理</td><td>govern behavior</td><td>—</td><td>gubern（统治）+ -ern</td></tr><tr><td><span class="word" onclick="speak('exert')" title="点击发音">exert 🔊</span><button class="add-btn" onclick="addWord('exert',this)" title="加入错词清单">＋</button></td><td>v. 施加，付出</td><td>exert effort</td><td>exert oneself（努力）</td><td>ex-（出）+ ert（力量）</td></tr><tr><td><span class="word" onclick="speak('perceive')" title="点击发音">perceive 🔊</span><button class="add-btn" onclick="addWord('perceive',this)" title="加入错词清单">＋</button></td><td>v. 感知，认为</td><td>perceive the env as fair</td><td>—</td><td>per-（完全）+ ceive（抓取）</td></tr><tr><td><span class="word" onclick="speak('perception')" title="点击发音">perception 🔊</span><button class="add-btn" onclick="addWord('perception',this)" title="加入错词清单">＋</button></td><td>n. 认知，看法</td><td>perception becomes reality</td><td>感知力</td><td>per- + cept（抓取）+ -ion</td></tr><tr><td><span class="word" onclick="speak('engagement')" title="点击发音">engagement 🔊</span><button class="add-btn" onclick="addWord('engagement',this)" title="加入错词清单">＋</button></td><td>n. 参与度，投入</td><td>engagement rises</td><td>订婚（her engagement）</td><td>en-（使）+ gage（抵押）+ -ment</td></tr><tr><td><span class="word" onclick="speak('operate')" title="点击发音">operate 🔊</span><button class="add-btn" onclick="addWord('operate',this)" title="加入错词清单">＋</button></td><td>v. 运作</td><td>operates as a partner</td><td>动手术（operate on）</td><td>opera（工作）+ -ate</td></tr><tr><td><span class="word" onclick="speak('operation')" title="点击发音">operation 🔊</span><button class="add-btn" onclick="addWord('operation',this)" title="加入错词清单">＋</button></td><td>n. 运营；手术</td><td>daily operation</td><td>运算（math operation）</td><td>opera + -tion</td></tr><tr><td><span class="word" onclick="speak('operator')" title="点击发音">operator 🔊</span><button class="add-btn" onclick="addWord('operator',this)" title="加入错词清单">＋</button></td><td>n. 操作者</td><td>the human operator</td><td>接线员（phone operator）</td><td>opera + -tor</td></tr><tr><td><span class="word" onclick="speak('function')" title="点击发音">function 🔊</span><button class="add-btn" onclick="addWord('function',this)" title="加入错词清单">＋</button></td><td>v./n. 发挥作用；功能</td><td>functions as a decision-maker</td><td>函数（math function）</td><td>funct（做）+ -ion</td></tr><tr><td><span class="word" onclick="speak('movement')" title="点击发音">movement 🔊</span><button class="add-btn" onclick="addWord('movement',this)" title="加入错词清单">＋</button></td><td>n. 运动，趋势</td><td>a growing movement</td><td>乐章（a movement）</td><td>move + -ment</td></tr><tr><td><span class="word" onclick="speak('participate')" title="点击发音">participate 🔊</span><button class="add-btn" onclick="addWord('participate',this)" title="加入错词清单">＋</button></td><td>v. 参与</td><td>participate in decisions</td><td>—</td><td>part（部分）+ cip（拿）+ -ate</td></tr><tr><td><span class="word" onclick="speak('participant')" title="点击发音">participant 🔊</span><button class="add-btn" onclick="addWord('participant',this)" title="加入错词清单">＋</button></td><td>n. 参与者</td><td>every participant</td><td>—</td><td>part + cip + -ant</td></tr><tr><td><span class="word" onclick="speak('participation')" title="点击发音">participation 🔊</span><button class="add-btn" onclick="addWord('participation',this)" title="加入错词清单">＋</button></td><td>n. 参与</td><td>genuine participation</td><td>—</td><td>part + cip + -ation</td></tr><tr><td><span class="word" onclick="speak('implement')" title="点击发音">implement 🔊</span><button class="add-btn" onclick="addWord('implement',this)" title="加入错词清单">＋</button></td><td>v. 实施</td><td>implement policies</td><td>n. 工具（farm implement）</td><td>im-（进入）+ ple（填满）+ -ment</td></tr><tr><td><span class="word" onclick="speak('undertake')" title="点击发音">undertake 🔊</span><button class="add-btn" onclick="addWord('undertake',this)" title="加入错词清单">＋</button></td><td>v. 承担，着手</td><td>undertake reforms</td><td>承诺（undertake to do）</td><td>under + take</td></tr><tr><td><span class="word" onclick="speak('remedy')" title="点击发音">remedy 🔊</span><button class="add-btn" onclick="addWord('remedy',this)" title="加入错词清单">＋</button></td><td>n. 补救，疗法</td><td>quick remedies</td><td>v. 纠正（remedy a problem）</td><td>re-（再）+ med（治疗）</td></tr><tr><td><span class="word" onclick="speak('exploitation')" title="点击发音">exploitation 🔊</span><button class="add-btn" onclick="addWord('exploitation',this)" title="加入错词清单">＋</button></td><td>n. 剥削，利用</td><td>exploitation of attention</td><td>—</td><td>ex-（出）+ ploit（使用）+ -ation</td></tr><tr><td><span class="word" onclick="speak('appeal')" title="点击发音">appeal 🔊</span><button class="add-btn" onclick="addWord('appeal',this)" title="加入错词清单">＋</button></td><td>v. 呼吁；有吸引力</td><td>appeal to employers</td><td>n. 上诉（file an appeal）</td><td>ap-（向）+ peal（推）</td></tr><tr><td><span class="word" onclick="speak('apply')" title="点击发音">apply 🔊</span><button class="add-btn" onclick="addWord('apply',this)" title="加入错词清单">＋</button></td><td>v. 应用，运用</td><td>apply judgment</td><td>申请（apply for a job）</td><td>ap-（向）+ ply（折叠）</td></tr><tr><td><span class="word" onclick="speak('repeat')" title="点击发音">repeat 🔊</span><button class="add-btn" onclick="addWord('repeat',this)" title="加入错词清单">＋</button></td><td>v. 重复</td><td>ideas now repeat themselves</td><td>n. 重播（a repeat）</td><td>re-（再）+ peat（追求）</td></tr><tr><td><span class="word" onclick="speak('bang')" title="点击发音">bang 🔊</span><button class="add-btn" onclick="addWord('bang',this)" title="加入错词清单">＋</button></td><td>v. 敲，砰然声</td><td>bang on the door</td><td>猛击（bang into）</td><td>—</td></tr><tr><td><span class="word" onclick="speak('tackle')" title="点击发音">tackle 🔊</span><button class="add-btn" onclick="addWord('tackle',this)" title="加入错词清单">＋</button></td><td>v. 应对，处理</td><td>tackle them directly</td><td>n.  tackle（橄榄球擒抱）</td><td>—</td></tr></tbody>
+      </table></div><h2>长难句解析</h2><div class="body"><p><strong>原句</strong>：Researchers who dig into workplace dynamics have found that the values of an organization are embedded in its smallest habits — how meetings open, how feedback is requested, and how credit is shared.</p>
+<p><strong>结构</strong>：主干为 <code>Researchers have found that...</code>；<code>who dig into workplace dynamics</code> 为定语从句修饰 Researchers；<code>that</code> 引导宾语从句；破折号后三个 <code>how</code> 从句是同位语，具体解释 <code>smallest habits</code>。</p>
+<p><strong>译文</strong>：深入挖掘职场动态的研究者发现，一个组织的价值观根植于其最细微的习惯之中——会议如何开场、反馈如何被请求、功劳如何分配。</p>
+<hr /></div><h2>写作句型 <span class="h2-tip">背下来直接套用</span></h2><div class="body patterns"><blockquote>
+<p>The way people <strong>negotiate</strong> and communicate arguably matters as much as what they actually produce.</p>
+</blockquote>
+<p><strong>用法</strong>：大作文·社会现象类开头。句型 <code>The way A ... matters as much as B</code> 强调"方式"的重要性，可替换 A/B 为 education/technology 等。</p>
+<blockquote>
+<p>Companies that <strong>implement</strong> such policies often <strong>undertake</strong> long-term reforms rather than seeking quick <strong>remedies</strong>.</p>
+</blockquote>
+<p><strong>用法</strong>：大作文·措施类。句型 <code>... rather than ...</code> 对比"治本"与"治标"，适用于环保、教育、管理类话题。</p>
+<blockquote>
+<p>Perception, in this sense, becomes a self-fulfilling reality.</p>
+</blockquote>
+<p><strong>用法</strong>：考研作文·观点升华句。<code>in this sense</code> + <code>a self-fulfilling reality</code> 提升论述深度，适合结尾段。</p>
+<hr /></div><h2>六级仔细阅读 <span class="h2-tip">点击选项即时判分</span></h2>
+      <div class="quiz" data-answer="B" data-analysis="第一段 &quot;a simple verbal agreement can often convey more trust than a lengthy contract&quot; 直接说明口头协议更能传达信任。">
+        <p class="stem"><b>1.</b> According to the passage, what can a simple verbal agreement convey better than a lengthy contract?</p>
+        <label class="opt"><input type="radio" name="q-2026-12-21-0" value="A"> <b>A.</b> Legal protection</label><label class="opt"><input type="radio" name="q-2026-12-21-0" value="B"> <b>B.</b> Trust</label><label class="opt"><input type="radio" name="q-2026-12-21-0" value="C"> <b>C.</b> Speed</label><label class="opt"><input type="radio" name="q-2026-12-21-0" value="D"> <b>D.</b> Authority</label>
+        <div class="quiz-result"></div>
+      </div>
+      <div class="quiz" data-answer="C" data-analysis="第二段 &quot;the values of an organization are embedded in its smallest habits&quot;，且比任何手册都有力，故选 C。">
+        <p class="stem"><b>2.</b> What does the author suggest about an organization&#x27;s values?</p>
+        <label class="opt"><input type="radio" name="q-2026-12-21-1" value="A"> <b>A.</b> They are written in employee handbooks.</label><label class="opt"><input type="radio" name="q-2026-12-21-1" value="B"> <b>B.</b> They depend mainly on monitoring systems.</label><label class="opt"><input type="radio" name="q-2026-12-21-1" value="C"> <b>C.</b> They are rooted in small daily habits.</label><label class="opt"><input type="radio" name="q-2026-12-21-1" value="D"> <b>D.</b> They are shaped chiefly by clients.</label>
+        <div class="quiz-result"></div>
+      </div>
+      <div class="quiz" data-answer="C" data-analysis="末段 &quot;Critics warn that excessive monitoring can slide into the exploitation of attention&quot;，warn 表明担忧态度。">
+        <p class="stem"><b>3.</b> What is the critics&#x27; attitude toward excessive monitoring?</p>
+        <label class="opt"><input type="radio" name="q-2026-12-21-2" value="A"> <b>A.</b> Supportive</label><label class="opt"><input type="radio" name="q-2026-12-21-2" value="B"> <b>B.</b> Indifferent</label><label class="opt"><input type="radio" name="q-2026-12-21-2" value="C"> <b>C.</b> Concerned</label><label class="opt"><input type="radio" name="q-2026-12-21-2" value="D"> <b>D.</b> Ambiguous</label>
+        <div class="quiz-result"></div>
+      </div>
+      <h2>考研新题型 · 七选五 <span class="h2-tip">按空号作答，如 1-C</span></h2>
+      <div class="quiz multi" data-answer="1-C,2-A,3-E" data-analysis="空1前讲&quot;倾听带来改变&quot;，C&quot;人们感到被倾听、参与意愿增强&quot;承接；空2后&quot;engagement rises&quot;，A&quot;认知成为自我实现的现实&quot;总结；空3前&quot;长期改革&quot;，E&quot;结果是员工自我管理行为&quot;呼应 govern behavior。">
+        <p class="stem">下面是一段关于职场沟通的论述，请从 A-G 中选出最合适的句子填入空白处。 When leaders exert real effort to listen, something subtle changes. ___1___ Others perceive the environment as fair, and their engagement rises. ___2___ This is why companies that implement such policies often undertake long-term reforms. ___3___ A. Perception, in this sense, becomes a self-fulfilling reality.</p>
+        
+        <div class="blank-inputs">1.<input maxlength="2" class="blank" data-n="1"> 2.<input maxlength="2" class="blank" data-n="2"> 3.<input maxlength="2" class="blank" data-n="3"> 4.<input maxlength="2" class="blank" data-n="4"> 5.<input maxlength="2" class="blank" data-n="5"></div>
+        <button class="check-btn" onclick="checkSevenFive(this)">提交答案</button>
+        <div class="quiz-result"></div>
+      </div>
+      <h2>考研英译汉 <span class="h2-tip">先自己译，再看参考</span></h2>
+      <div class="trans-ex">
+        <p class="orig">Technology now operates as a silent partner in daily operation, and the human operator must understand the limits of an algorithm that functions as a decision-maker.</p>
+        <textarea class="mytrans" placeholder="在这里写下你的译文…"></textarea>
+        <details class="fold"><summary>参考答案</summary><p>技术如今在日常运作中充当一个沉默的伙伴，而人类操作者必须理解那个充当决策者的算法的局限。</p></details>
+      </div></article>
+    <article class="post" id="post-2026-12-20" data-date="2026-12-20">
       <div class="meta">
         <span class="date">2026-12-20</span>
-        <span class="tag">六级 / 考研阅读</span>
+        <span class="tag">六级 / 考研阅读 · 议论文</span>
+        <span class="tag diff-mid">难度 </span>
         <span class="tag">复习词 17 · 新词 15</span>
       </div>
-      <div class="body">
-<p><strong class="hit">风格</strong>：六级 / 考研阅读 · 议论文
-<strong class="hit">今日词源</strong>：复习词 17 + 新词 15（来自墨墨背单词）</p>
-<hr />
-<h2>The Unspoken Rules of Workplace Communication</h2>
-<p>In modern organizations, the way people communicate arguably matters as much as what they actually produce. Managers who <strong class="hit">negotiate</strong> terms with clients often discover that a simple <strong class="hit">verbal</strong> agreement can <strong class="hit">convey</strong> more trust than a lengthy contract. Yet many employees still <strong class="hit">resort</strong> to formal emails when a brief conversation would resolve the issue faster. This gap between intention and expression can <strong class="hit">shake</strong> the foundation of even a well-run team.</p>
-<p>Researchers who <strong class="hit">dig</strong> into workplace dynamics have found that the values of an organization are <strong class="hit">embedded</strong> in its smallest habits — how meetings open, how feedback is <strong class="hit">requested</strong>, and how credit is shared. These subtle signals <strong class="hit">govern</strong> behavior more powerfully than any handbook. When leaders <strong class="hit">exert</strong> effort to listen, others <strong class="hit">perceive</strong> the workplace as fair, and their <strong class="hit">engagement</strong> rises. <strong class="hit">Perception</strong>, in this sense, becomes a self-fulfilling reality.</p>
-<p>Technology now <strong class="hit">operates</strong> as a silent partner in daily <strong class="hit">operation</strong>. An algorithm <strong class="hit">functions</strong> as a decision-maker, and the human <strong class="hit">operator</strong> must understand its limits. A growing <strong class="hit">movement</strong> encourages every <strong class="hit">participant</strong> to <strong class="hit">participate</strong> in decisions that affect them, because genuine <strong class="hit">participation</strong> improves outcomes. Companies that <strong class="hit">implement</strong> such policies often <strong class="hit">undertake</strong> long-term reforms rather than seeking quick fixes.</p>
-<p>Critics warn that excessive monitoring can slide into the <strong class="hit">exploitation</strong> of attention. They <strong class="hit">appeal</strong> to employers to <strong class="hit">apply</strong> judgment rather than rules alone. Ideas that once seemed radical now <strong class="hit">repeat</strong> themselves across industries — a reminder that progress often <strong class="hit">resorts</strong> to old wisdom, newly understood.</p>
-<hr />
-<h2>参考译文</h2>
-<p>在现代组织中，人们沟通的方式可以说与其实际产出同样重要。与客户<strong class="hit">谈判</strong>条款的管理者常常发现，一个简单的<strong class="hit">口头</strong>协议所<strong class="hit">传达</strong>的信任，可能胜过一份冗长的合同。然而，许多员工在简短对话就能更快解决问题时，仍<strong class="hit">诉诸</strong>正式邮件。意图与表达之间的这种落差，甚至会<strong class="hit">动摇</strong>一个运转良好的团队的基础。</p>
-<p>深入<strong class="hit">挖掘</strong>职场动态的研究者发现，一个组织的价值观<strong class="hit">根植</strong>于其最细微的习惯之中——会议如何开场、反馈如何被<strong class="hit">请求</strong>、功劳如何分配。这些微妙的信号比任何手册都更有力地<strong class="hit">支配</strong>着行为。当领导者<strong class="hit">付出</strong>努力去倾听时，他人便<strong class="hit">感知</strong>到职场是公平的，其<strong class="hit">参与度</strong>随之提升。从这个意义上说，<strong class="hit">认知</strong>成为一种自我实现的现实。</p>
-<p>技术如今在日常<strong class="hit">运营</strong>中<strong class="hit">运作</strong>如一个沉默的伙伴。算法<strong class="hit">发挥</strong>决策者的<strong class="hit">功能</strong>，而人类<strong class="hit">操作者</strong>必须理解其局限。一场日益壮大的<strong class="hit">运动</strong>鼓励每位<strong class="hit">参与者</strong><strong class="hit">参与</strong>影响自身的决策，因为真正的<strong class="hit">参与</strong>能改善结果。<strong class="hit">实施</strong>此类政策的公司往往<strong class="hit">承担</strong>长期改革，而非寻求权宜之计。</p>
-<p>批评者警告，过度的监控可能滑向对注意力的<strong class="hit">剥削</strong>。他们<strong class="hit">呼吁</strong>雇主<strong class="hit">运用</strong>判断力，而非仅仅依赖规则。曾被视为激进的理念如今在各行业<strong class="hit">反复</strong>出现——这提醒我们，进步往往<strong class="hit">诉诸</strong>被重新理解的古老智慧。</p>
-<hr />
-<h2>核心词汇</h2>
-<table>
-<thead>
-<tr>
-<th>单词</th>
-<th>释义</th>
-<th>文中用法</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>arguably</td>
-<td>adv. 可以说，有争议地</td>
-<td>arguably matters as much</td>
-</tr>
-<tr>
-<td>negotiate</td>
-<td>v. 谈判，协商</td>
-<td>negotiate terms</td>
-</tr>
-<tr>
-<td>verbal</td>
-<td>adj. 口头的</td>
-<td>a verbal agreement</td>
-</tr>
-<tr>
-<td>convey</td>
-<td>v. 传达，表达</td>
-<td>convey more trust</td>
-</tr>
-<tr>
-<td>resort</td>
-<td>v. 诉诸，求助于</td>
-<td>resort to formal emails</td>
-</tr>
-<tr>
-<td>shake</td>
-<td>v. 动摇，震动</td>
-<td>shake the foundation</td>
-</tr>
-<tr>
-<td>dig</td>
-<td>v. 挖掘，钻研</td>
-<td>dig into workplace dynamics</td>
-</tr>
-<tr>
-<td>embed</td>
-<td>v. 使根植，嵌入</td>
-<td>embedded in its habits</td>
-</tr>
-<tr>
-<td>request</td>
-<td>v./n. 请求，要求</td>
-<td>feedback is requested</td>
-</tr>
-<tr>
-<td>govern</td>
-<td>v. 支配，治理</td>
-<td>govern behavior</td>
-</tr>
-<tr>
-<td>exert</td>
-<td>v. 施加，付出</td>
-<td>exert effort</td>
-</tr>
-<tr>
-<td>perceive</td>
-<td>v. 感知，认为</td>
-<td>perceive the workplace as fair</td>
-</tr>
-<tr>
-<td>perception</td>
-<td>n. 看法，认知</td>
-<td>perception becomes reality</td>
-</tr>
-<tr>
-<td>engagement</td>
-<td>n. 参与度，投入</td>
-<td>engagement rises</td>
-</tr>
-<tr>
-<td>operate</td>
-<td>v. 运作，操作</td>
-<td>operates as a partner</td>
-</tr>
-<tr>
-<td>operation</td>
-<td>n. 运营，运作</td>
-<td>daily operation</td>
-</tr>
-<tr>
-<td>function</td>
-<td>v./n. 发挥作用；功能</td>
-<td>functions as a decision-maker</td>
-</tr>
-<tr>
-<td>operator</td>
-<td>n. 操作者</td>
-<td>the human operator</td>
-</tr>
-<tr>
-<td>movement</td>
-<td>n. 运动，趋势</td>
-<td>a growing movement</td>
-</tr>
-<tr>
-<td>participant</td>
-<td>n. 参与者</td>
-<td>every participant</td>
-</tr>
-<tr>
-<td>participate</td>
-<td>v. 参与</td>
-<td>participate in decisions</td>
-</tr>
-<tr>
-<td>participation</td>
-<td>n. 参与</td>
-<td>genuine participation</td>
-</tr>
-<tr>
-<td>implement</td>
-<td>v. 实施，执行</td>
-<td>implement such policies</td>
-</tr>
-<tr>
-<td>undertake</td>
-<td>v. 承担，着手</td>
-<td>undertake long-term reforms</td>
-</tr>
-<tr>
-<td>exploitation</td>
-<td>n. 剥削，利用</td>
-<td>exploitation of attention</td>
-</tr>
-<tr>
-<td>appeal</td>
-<td>v. 呼吁，有吸引力</td>
-<td>appeal to employers</td>
-</tr>
-<tr>
-<td>apply</td>
-<td>v. 应用，运用</td>
-<td>apply judgment</td>
-</tr>
-<tr>
-<td>repeat</td>
-<td>v. 重复</td>
-<td>ideas now repeat themselves</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2>长难句解析</h2>
-<p><strong class="hit">原句</strong>：Researchers who dig into workplace dynamics have found that the values of an organization are embedded in its smallest habits — how meetings open, how feedback is requested, and how credit is shared.</p>
-<p><strong class="hit">结构</strong>：主干为 <code>Researchers have found that...</code>；<code>who dig into workplace dynamics</code> 为定语从句修饰 Researchers；<code>that</code> 引导宾语从句；破折号后三个 <code>how</code> 从句是同位语，具体解释 <code>smallest habits</code>。</p>
-<p><strong class="hit">译文</strong>：深入挖掘职场动态的研究者发现，一个组织的价值观根植于其最细微的习惯之中——会议如何开场、反馈如何被请求、功劳如何分配。</p>
-<hr />
-<h2>阅读理解</h2>
-<p><strong class="hit">1.</strong> According to the passage, what can a verbal agreement convey better than a contract?
-- A. Legal protection
-- B. Trust
-- C. Speed
-- D. Authority</p>
-<p><strong class="hit">2.</strong> What does the author suggest about an organization's values?
-- A. They are written in handbooks.
-- B. They depend on monitoring systems.
-- C. They are rooted in small daily habits.
-- D. They are shaped mainly by clients.</p>
-<p><strong class="hit">3.</strong> What is the critics' attitude toward excessive monitoring?
-- A. Supportive
-- B. Indifferent
-- C. Concerned
-- D. Ambiguous</p>
-<details><summary>答案与解析</summary><ol>
-<li><strong class="hit">B</strong> — 文中 "a simple verbal agreement can convey more trust than a lengthy contract"。</li>
-<li><strong class="hit">C</strong> — 文中 "values of an organization are embedded in its smallest habits"。</li>
-<li><strong class="hit">C</strong> — 批评者 "warn that excessive monitoring can slide into the exploitation of attention"，态度是担忧的。</li>
-</ol></details>
+      <div class="audio-bar">
+        <button class="play-btn" onclick="toggleAudio(this,'2026-12-20')">▶ 播放朗读</button>
+        <span class="audio-hint">听两遍再跟读，效果更好</span>
       </div>
-    </article>
-  <footer>由墨墨背单词 Open API 自动生成 · 托管于 GitHub Pages</footer>
+      <div class="body english" data-date="2026-12-20"><p>In modern organizations, the way people communicate arguably matters as much as what they actually produce. Managers who <strong class="hit" onclick="hitWord(this)" title="点击发音">negotiate</strong> terms with clients often discover that a simple <strong class="hit" onclick="hitWord(this)" title="点击发音">verbal</strong> agreement can <strong class="hit" onclick="hitWord(this)" title="点击发音">convey</strong> more trust than a lengthy contract. Yet many employees still <strong class="hit" onclick="hitWord(this)" title="点击发音">resort</strong> to formal emails when a brief conversation would resolve the issue faster. This gap between intention and expression can <strong class="hit" onclick="hitWord(this)" title="点击发音">shake</strong> the foundation of even a well-run team.</p>
+<p>Researchers who <strong class="hit" onclick="hitWord(this)" title="点击发音">dig</strong> into workplace dynamics have found that the values of an organization are <strong class="hit" onclick="hitWord(this)" title="点击发音">embedded</strong> in its smallest habits — how meetings open, how feedback is <strong class="hit" onclick="hitWord(this)" title="点击发音">requested</strong>, and how credit is shared. These subtle signals <strong class="hit" onclick="hitWord(this)" title="点击发音">govern</strong> behavior more powerfully than any handbook. When leaders <strong class="hit" onclick="hitWord(this)" title="点击发音">exert</strong> effort to listen, others <strong class="hit" onclick="hitWord(this)" title="点击发音">perceive</strong> the workplace as fair, and their <strong class="hit" onclick="hitWord(this)" title="点击发音">engagement</strong> rises. <strong class="hit" onclick="hitWord(this)" title="点击发音">Perception</strong>, in this sense, becomes a self-fulfilling reality.</p>
+<p>Technology now <strong class="hit" onclick="hitWord(this)" title="点击发音">operates</strong> as a silent partner in daily <strong class="hit" onclick="hitWord(this)" title="点击发音">operation</strong>. An algorithm <strong class="hit" onclick="hitWord(this)" title="点击发音">functions</strong> as a decision-maker, and the human <strong class="hit" onclick="hitWord(this)" title="点击发音">operator</strong> must understand its limits. A growing <strong class="hit" onclick="hitWord(this)" title="点击发音">movement</strong> encourages every <strong class="hit" onclick="hitWord(this)" title="点击发音">participant</strong> to <strong class="hit" onclick="hitWord(this)" title="点击发音">participate</strong> in decisions that affect them, because genuine <strong class="hit" onclick="hitWord(this)" title="点击发音">participation</strong> improves outcomes. Companies that <strong class="hit" onclick="hitWord(this)" title="点击发音">implement</strong> such policies often <strong class="hit" onclick="hitWord(this)" title="点击发音">undertake</strong> long-term reforms rather than seeking quick fixes.</p>
+<p>Critics warn that excessive monitoring can slide into the <strong class="hit" onclick="hitWord(this)" title="点击发音">exploitation</strong> of attention. They <strong class="hit" onclick="hitWord(this)" title="点击发音">appeal</strong> to employers to <strong class="hit" onclick="hitWord(this)" title="点击发音">apply</strong> judgment rather than rules alone. Ideas that once seemed radical now <strong class="hit" onclick="hitWord(this)" title="点击发音">repeat</strong> themselves across industries — a reminder that progress often <strong class="hit" onclick="hitWord(this)" title="点击发音">resorts</strong> to old wisdom, newly understood.</p>
+<hr /></div>
+
+      <details class="fold"><summary>参考译文（先自己译，再对照）</summary>
+        <div class="body"><p>在现代组织中，人们沟通的方式可以说与其实际产出同样重要。与客户<strong>谈判</strong>条款的管理者常常发现，一个简单的<strong>口头</strong>协议所<strong>传达</strong>的信任，可能胜过一份冗长的合同。然而，许多员工在简短对话就能更快解决问题时，仍<strong>诉诸</strong>正式邮件。意图与表达之间的这种落差，甚至会<strong>动摇</strong>一个运转良好的团队的基础。</p>
+<p>深入<strong>挖掘</strong>职场动态的研究者发现，一个组织的价值观<strong>根植</strong>于其最细微的习惯之中——会议如何开场、反馈如何被<strong>请求</strong>、功劳如何分配。这些微妙的信号比任何手册都更有力地<strong>支配</strong>着行为。当领导者<strong>付出</strong>努力去倾听时，他人便<strong>感知</strong>到职场是公平的，其<strong>参与度</strong>随之提升。从这个意义上说，<strong>认知</strong>成为一种自我实现的现实。</p>
+<p>技术如今在日常<strong>运营</strong>中<strong>运作</strong>如一个沉默的伙伴。算法<strong>发挥</strong>决策者的<strong>功能</strong>，而人类<strong>操作者</strong>必须理解其局限。一场日益壮大的<strong>运动</strong>鼓励每位<strong>参与者</strong><strong>参与</strong>影响自身的决策，因为真正的<strong>参与</strong>能改善结果。<strong>实施</strong>此类政策的公司往往<strong>承担</strong>长期改革，而非寻求权宜之计。</p>
+<p>批评者警告，过度的监控可能滑向对注意力的<strong>剥削</strong>。他们<strong>呼吁</strong>雇主<strong>运用</strong>判断力，而非仅仅依赖规则。曾被视为激进的理念如今在各行业<strong>反复</strong>出现——这提醒我们，进步往往<strong>诉诸</strong>被重新理解的古老智慧。</p>
+<hr /></div>
+      </details><h2>长难句解析</h2><div class="body"><p><strong>原句</strong>：Researchers who dig into workplace dynamics have found that the values of an organization are embedded in its smallest habits — how meetings open, how feedback is requested, and how credit is shared.</p>
+<p><strong>结构</strong>：主干为 <code>Researchers have found that...</code>；<code>who dig into workplace dynamics</code> 为定语从句修饰 Researchers；<code>that</code> 引导宾语从句；破折号后三个 <code>how</code> 从句是同位语，具体解释 <code>smallest habits</code>。</p>
+<p><strong>译文</strong>：深入挖掘职场动态的研究者发现，一个组织的价值观根植于其最细微的习惯之中——会议如何开场、反馈如何被请求、功劳如何分配。</p>
+<hr /></div></article>
+  <footer>由墨墨背单词 Open API 自动生成 · 托管于 GitHub Pages · 学习数据保存在你的浏览器本地</footer>
 </div>
+<div id="toast" class="toast"></div>
+
+<script>
+// ===== 点词发音（Web Speech API）=====
+function speak(word){
+  if(!('speechSynthesis' in window)){toast('浏览器不支持语音');return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(word.replace(/🔊/g,'').trim());
+  u.lang='en-US'; u.rate=0.85;
+  speechSynthesis.speak(u);
+}
+function hitWord(el){ speak(el.textContent); }
+
+// ===== Toast =====
+let toastTimer;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),1800);
+}
+
+// ===== 音频播放 =====
+let curAudio=null, curBtn=null;
+function toggleAudio(btn,date){
+  if(curAudio){curAudio.pause();curAudio=null;}
+  if(curBtn && curBtn!==btn){curBtn.textContent='▶ 播放朗读';}
+  if(btn.dataset.playing==='1'){
+    btn.dataset.playing='0'; btn.textContent='▶ 播放朗读'; return;
+  }
+  curAudio=new Audio('audio/'+date+'.mp3');
+  curAudio.onended=()=>{btn.dataset.playing='0';btn.textContent='▶ 播放朗读';};
+  curAudio.play();
+  btn.dataset.playing='1'; btn.textContent='⏸ 暂停';
+  curBtn=btn;
+}
+
+// ===== 本地存储工具 =====
+function getJSON(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}}
+function setJSON(k,v){localStorage.setItem(k,JSON.stringify(v));}
+
+// ===== 错词清单 =====
+function getWords(){return getJSON('memo_words',[]);}
+function addWord(w,btn){
+  w=w.replace('🔊','').trim();
+  let arr=getWords();
+  if(!arr.includes(w)){arr.push(w);setJSON('memo_words',arr);toast('已加入清单：'+w);}
+  else toast('清单里已有：'+w);
+  btn.classList.add('added'); btn.textContent='✓';
+  renderWordlist();
+}
+function renderWordlist(){
+  const arr=getWords();
+  document.getElementById('wordlist').textContent=arr.length?arr.join(' · '):'（空）';
+  // 恢复已加按钮状态
+  document.querySelectorAll('.add-btn').forEach(b=>{
+    const w=b.getAttribute('onclick').match(/addWord\('([^']+)'/);
+    if(w&&arr.includes(w[1])){b.classList.add('added');b.textContent='✓';}
+  });
+}
+function copyWordlist(){
+  const arr=getWords();
+  if(!arr.length){toast('清单是空的');return;}
+  const text='把这几个词加回墨墨复习计划：'+arr.join('、');
+  navigator.clipboard.writeText(text).then(()=>toast('已复制，粘贴发给助手即可')).catch(()=>toast('复制失败，请手动选择'));
+}
+function clearWordlist(){
+  if(!confirm('清空错词清单？'))return;
+  setJSON('memo_words',[]);renderWordlist();
+  document.querySelectorAll('.add-btn').forEach(b=>{b.classList.remove('added');b.textContent='＋';});
+}
+
+// ===== 单选题判分 =====
+document.querySelectorAll('.quiz:not(.multi)').forEach(quiz=>{
+  quiz.querySelectorAll('input[type=radio]').forEach(inp=>{
+    inp.addEventListener('change',()=>{
+      const ans=quiz.dataset.answer.trim();
+      const ok=inp.value===ans;
+      quiz.querySelectorAll('.opt').forEach(o=>o.classList.remove('correct','wrong'));
+      inp.closest('.opt').classList.add(ok?'correct':'wrong');
+      // 标出正确项
+      if(!ok){
+        quiz.querySelectorAll('input[type=radio]').forEach(r=>{
+          if(r.value===ans)r.closest('.opt').classList.add('correct');
+        });
+      }
+      const res=quiz.querySelector('.quiz-result');
+      res.innerHTML='<span class="verdict">'+(ok?'✓ 正确':'✗ 错误，正确答案 '+ans)+'</span><br>'+quiz.dataset.analysis;
+      res.classList.add('show');
+      recordAnswer(ok, quiz.closest('article').dataset.date);
+      if(!ok) recordWrong(quiz.dataset.answer, quiz.dataset.analysis);
+    });
+  });
+});
+
+// ===== 七选五判分 =====
+function checkSevenFive(btn){
+  const quiz=btn.closest('.quiz');
+  const ansMap={};
+  quiz.dataset.answer.split(',').forEach(p=>{const [n,v]=p.split('-');ansMap[n]=v.trim();});
+  let correct=0,total=0;
+  quiz.querySelectorAll('.blank').forEach(b=>{
+    total++;
+    const n=b.dataset.n, val=b.value.trim().toUpperCase();
+    const ok=val===ansMap[n];
+    if(ok)correct++;
+    b.style.background=ok?'var(--ok-soft)':'var(--accent-soft)';
+    b.style.borderColor=ok?'var(--ok)':'var(--accent)';
+  });
+  const res=quiz.querySelector('.quiz-result');
+  res.innerHTML='<span class="verdict">答对 '+correct+'/'+total+'</span><br>'+quiz.dataset.analysis;
+  res.classList.add('show');
+  recordAnswer(correct===total, quiz.closest('article').dataset.date);
+}
+
+// ===== 正确率 / 打卡 / 错题本 =====
+function getStats(){return getJSON('memo_stats',{correct:0,total:0,days:{}});}
+function recordAnswer(ok,date){
+  const s=getStats();
+  s.total++; if(ok)s.correct++;
+  const d=new Date().toISOString().slice(0,10);
+  s.days[d]=(s.days[d]||0)+1;
+  setJSON('memo_stats',s);
+  updateDashboard();
+}
+function recordWrong(ans,analysis){
+  const w=getJSON('memo_wrong',[]);
+  w.push({ans,analysis,time:new Date().toISOString().slice(0,16)});
+  setJSON('memo_wrong',w);
+  document.getElementById('wrong-count').textContent=w.length;
+}
+function clearWrong(){
+  if(!confirm('清空错题本？'))return;
+  setJSON('memo_wrong',[]);document.getElementById('wrong-count').textContent=0;
+}
+function updateDashboard(){
+  const s=getStats();
+  const acc=s.total?Math.round(s.correct/s.total*100):null;
+  document.getElementById('acc-val').innerHTML=acc!==null?acc+' <small>% ('+s.total+'题)</small>':'— <small>答题后显示</small>';
+  // 热力图：最近 70 天
+  const heat=document.getElementById('heatmap');
+  let html='';
+  const today=new Date();
+  for(let i=69;i>=0;i--){
+    const d=new Date(today); d.setDate(today.getDate()-i);
+    const key=d.toISOString().slice(0,10);
+    const n=s.days[key]||0;
+    const lvl=n===0?'':n<2?'l1':n<4?'l2':n<6?'l3':'l4';
+    html+='<i class="'+lvl+'" title="'+key+'：'+n+' 题"></i>';
+  }
+  heat.innerHTML=html;
+}
+
+// ===== 初始化 =====
+renderWordlist();
+updateDashboard();
+document.getElementById('wrong-count').textContent=getJSON('memo_wrong',[]).length;
+</script>
+
 </body>
 </html>

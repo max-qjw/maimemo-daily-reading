@@ -1,0 +1,414 @@
+{
+  "date": "2026-12-21",
+  "generated_at": "2026-12-21T10:39:22.784354+08:00",
+  "total_in_plan": 173,
+  "review_count": 20,
+  "new_count": 15,
+  "review_words": [
+    {
+      "voc_id": "voc-8k7QARvUBu30CvihDCkJlgrsQ3XwTv9XhRK9VYiB1djoAcCEbIjjBYU4Y65uCKrT",
+      "spelling": "arguably",
+      "add_date": "2026-12-16T08:01:17.000Z",
+      "first_study_date": "2026-12-15T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2026-12-19T16:00:00.000Z",
+      "last_response": "VAGUE",
+      "study_count": 2,
+      "tags": [
+        "STICKING"
+      ]
+    },
+    {
+      "voc_id": "voc-ndhsXJAISWjpD3DbuJC0J47sAeCjiyyyehU6CK_FP0RU7ercfuJzy58_vMtPDi0Q",
+      "spelling": "negotiate",
+      "add_date": "2026-12-16T08:01:17.000Z",
+      "first_study_date": "2026-12-15T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2026-12-19T16:00:00.000Z",
+      "last_response": "FORGET",
+      "study_count": 2,
+      "tags": [
+        "STICKING"
+      ]
+    },
+    {
+      "voc_id": "voc-PETSVd4KLa3VM77IUNhyNiU3hq_eeODgTnp1AfFLqVtYgbkDMIdW70IuMWVGTrJ9",
+      "spelling": "convey",
+      "add_date": "2026-12-16T08:01:17.000Z",
+      "first_study_date": "2026-12-15T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2026-12-19T16:00:00.000Z",
+      "last_response": "FORGET",
+      "study_count": 2,
+      "tags": []
+    },
+    {
+      "voc_id": "voc-PETSVd4KLa3VM77IUNhyNiLAj47FmHvOZ5Btp7Gj9BCLPCm2ZTtIG8tYKQaoGVpn",
+      "spelling": "verbal",
+      "add_date": "2026-12-16T08:01:17.000Z",
+      "first_study_date": "2026-12-15T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2026-12-19T16:00:00.000Z",
+      "last_response": "FORGET",
+      "study_count": 2,
+      "tags": []
+    },
+    {
+      "voc_id": "voc-1peewqshrNo4eb9uFcbjOkIK16a1fDf-Vfg5PtcJK7ugb6_F3BMGV2yfxtQb7gT6",
+      "spelling": "shake",
+      "add_date": "2026-12-16T08:01:17.000Z",
+      "first_study_date": "2026-12-15T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2026-12-19T16:00:00.000Z",
+      "last_response": "FORGET",
+      "study_count": 2,
+      "tags": [
+        "STICKING"
+      ]
+    },
+    {
+      "voc_id": "voc-cmKKY_ttsP4XMar5pUI6M-edG7T_Tz_kJ_Y3dVxX_dH21ULSxtfFPnc5quwtlp1H",
+      "spelling": "embed",
+      "add_date": "2026-12-16T08:01:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2026-12-19T16:00:00.000Z",
+      "last_response": "FORGET",
+      "study_count": 1,
+      "tags": []
+    },
+    {
+      "voc_id": "voc-1peewqshrNo4eb9uFcbjOrKisGgk-s9Z7dE-m9ELC-UWyVENAWHnQJiXI-lYo1Ha",
+      "spelling": "dig",
+      "add_date": "2026-12-16T08:01:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2026-12-19T16:00:00.000Z",
+      "last_response": "FORGET",
+      "study_count": 1,
+      "tags": []
+    },
+    {
+      "voc_id": "voc-1peewqshrNo4eb9uFcbjOi06U494zWsbcxv17vdcXGU0HM4uzu82vFkVHBs5OLlP",
+      "spelling": "bang",
+      "add_date": "2026-12-16T08:01:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2026-12-19T16:00:00.000Z",
+      "last_response": "VAGUE",
+      "study_count": 1,
+      "tags": []
+    },
+    {
+      "voc_id": "voc-okSHn-Rjdnf0YHuQ-u_inhHkstn_vjZsWXzecTIiVo14qkmvjLmPF190lOcU6tZw",
+      "spelling": "tackle",
+      "add_date": "2026-12-16T08:01:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2026-12-20T16:00:00.000Z",
+      "last_response": "FAMILIAR",
+      "study_count": 1,
+      "tags": []
+    },
+    {
+      "voc_id": "voc-PETSVd4KLa3VM77IUNhyNge6sXrZ5tAiCPgjKvljqwJIqa6Q4ISAdJFxR1lopao6",
+      "spelling": "remedy",
+      "add_date": "2026-12-16T08:01:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2026-12-20T16:00:00.000Z",
+      "last_response": "FAMILIAR",
+      "study_count": 1,
+      "tags": []
+    },
+    {
+      "voc_id": "voc-YJVCXhHG7n4HN51N6lM2ffqz6KQ-L-2_K_hHi3Afpe8dFd4-R4u6U69zjKMKDAF7",
+      "spelling": "govern",
+      "add_date": "2026-12-16T08:01:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2026-12-19T16:00:00.000Z",
+      "last_response": "VAGUE",
+      "study_count": 1,
+      "tags": []
+    },
+    {
+      "voc_id": "voc-PETSVd4KLa3VM77IUNhyNql19WgmR_FZAfit1p4vHnYE7X1HjWBthZwi3A_LKEsw",
+      "spelling": "implement",
+      "add_date": "2026-12-19T05:07:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2026-12-19T16:00:00.000Z",
+      "last_response": "FORGET",
+      "study_count": 1,
+      "tags": []
+    },
+    {
+      "voc_id": "voc-PETSVd4KLa3VM77IUNhyNieWStgLq0qWHsMCyAgCcUePUWKkOiDD4aCJnmGd4R_M",
+      "spelling": "exert",
+      "add_date": "2026-12-19T05:07:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2026-12-19T16:00:00.000Z",
+      "last_response": "FORGET",
+      "study_count": 1,
+      "tags": []
+    },
+    {
+      "voc_id": "voc-ndhsXJAISWjpD3DbuJC0J5LjzxZC-qsEbrU4pGrYFlYOKUyEf4kZIHuZFCq2v0xq",
+      "spelling": "resort",
+      "add_date": "2026-12-19T05:07:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2026-12-19T16:00:00.000Z",
+      "last_response": "FORGET",
+      "study_count": 1,
+      "tags": []
+    },
+    {
+      "voc_id": "voc-PETSVd4KLa3VM77IUNhyNuHEt11QvmQc6-Q1Qxz_zZdvw-UunJXow6pFpusWlLqW",
+      "spelling": "perceive",
+      "add_date": "2026-12-19T05:07:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2026-12-19T16:00:00.000Z",
+      "last_response": "FORGET",
+      "study_count": 1,
+      "tags": []
+    },
+    {
+      "voc_id": "voc-okSHn-Rjdnf0YHuQ-u_inr8n3UrHWuMvYKfNVZfh8X4ZgpWJ3V6qMoUkscozUEPL",
+      "spelling": "perception",
+      "add_date": "2026-12-19T05:07:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2026-12-19T16:00:00.000Z",
+      "last_response": "FORGET",
+      "study_count": 1,
+      "tags": []
+    },
+    {
+      "voc_id": "voc-1peewqshrNo4eb9uFcbjOs_WRhqnSIjufPM_OMIWOiFjwBfQMBf4ANk5qvu9JlIG",
+      "spelling": "appeal",
+      "add_date": "2026-12-19T05:07:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2026-12-19T16:00:00.000Z",
+      "last_response": "FORGET",
+      "study_count": 1,
+      "tags": []
+    },
+    {
+      "voc_id": "voc-1peewqshrNo4eb9uFcbjOlK2jnTzHPcI4QTdF6NesgdRdLm6H5mNBgzhZIRE3-ao",
+      "spelling": "repeat",
+      "add_date": "2026-12-19T05:07:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2026-12-19T16:00:00.000Z",
+      "last_response": "VAGUE",
+      "study_count": 1,
+      "tags": []
+    },
+    {
+      "voc_id": "voc-1peewqshrNo4eb9uFcbjOrcQgWSEuDnGUjl4KhpGklykL6RMLlIPMumIwOwMpZZ2",
+      "spelling": "request",
+      "add_date": "2026-12-19T05:07:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2026-12-19T16:00:00.000Z",
+      "last_response": "FORGET",
+      "study_count": 1,
+      "tags": []
+    },
+    {
+      "voc_id": "voc-YJVCXhHG7n4HN51N6lM2feoyr15ZZ6fcj0oxUEvgm2F_lewDCoxF0gvmn_NB0cvO",
+      "spelling": "facilitate",
+      "add_date": "2026-12-19T05:07:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2026-12-20T16:00:00.000Z",
+      "last_response": "FAMILIAR",
+      "study_count": 1,
+      "tags": []
+    }
+  ],
+  "new_words": [
+    {
+      "voc_id": "voc-ndhsXJAISWjpD3DbuJC0J95XTNEA497ylU9N5QCrEa9T-q2JEd_oyOisiXqyNoHK",
+      "spelling": "engagement",
+      "add_date": "2026-12-19T05:07:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2026-12-24T16:00:00.000Z",
+      "last_response": "FAMILIAR",
+      "study_count": 1,
+      "tags": []
+    },
+    {
+      "voc_id": "voc-1peewqshrNo4eb9uFcbjOnAMS1MJ_bNXp3rXjpQf58kJlC0ifppnlzAP1cAiSoKH",
+      "spelling": "apply",
+      "add_date": "2026-12-19T05:07:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2126-11-24T16:00:00.000Z",
+      "last_response": "WELL_FAMILIAR",
+      "study_count": 1,
+      "tags": [
+        "WELL_FAMILIAR"
+      ]
+    },
+    {
+      "voc_id": "voc-1peewqshrNo4eb9uFcbjOou6xsTkmgj9kS8dU_ZIrxjLsyIKdBDIDSr_-j_4tF01",
+      "spelling": "operate",
+      "add_date": "2026-12-19T05:07:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2126-11-24T16:00:00.000Z",
+      "last_response": "WELL_FAMILIAR",
+      "study_count": 1,
+      "tags": [
+        "WELL_FAMILIAR"
+      ]
+    },
+    {
+      "voc_id": "voc-1peewqshrNo4eb9uFcbjOjyiMRLiJpOvULEkFkwPbwmnqnGwgdnKmG_fIYzAxYPF",
+      "spelling": "operation",
+      "add_date": "2026-12-19T05:07:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2027-01-13T16:00:00.000Z",
+      "last_response": "FAMILIAR",
+      "study_count": 1,
+      "tags": []
+    },
+    {
+      "voc_id": "voc-ndhsXJAISWjpD3DbuJC0J7ROYvKKY7QWrsYjyub0AWYw8vK5adQqoCPoVhmc8IO9",
+      "spelling": "operator",
+      "add_date": "2026-12-19T05:07:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2126-11-24T16:00:00.000Z",
+      "last_response": "WELL_FAMILIAR",
+      "study_count": 1,
+      "tags": [
+        "WELL_FAMILIAR"
+      ]
+    },
+    {
+      "voc_id": "voc-ndhsXJAISWjpD3DbuJC0Jz9W9vdVuRjkOLClnPgh2fFjH-ZBuXY05vrVtp2M71eT",
+      "spelling": "function",
+      "add_date": "2026-12-19T05:07:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2126-11-24T16:00:00.000Z",
+      "last_response": "WELL_FAMILIAR",
+      "study_count": 1,
+      "tags": [
+        "WELL_FAMILIAR"
+      ]
+    },
+    {
+      "voc_id": "voc-1peewqshrNo4eb9uFcbjOqeCv5M-Qh1mHoK3EO2yTUzFA_tL8Stx0V-rFSuOcdAt",
+      "spelling": "movement",
+      "add_date": "2026-12-19T05:07:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2027-01-08T16:00:00.000Z",
+      "last_response": "FAMILIAR",
+      "study_count": 1,
+      "tags": []
+    },
+    {
+      "voc_id": "voc-okSHn-Rjdnf0YHuQ-u_inrlfXgLHARxVXB9DqLUKfGS4l0z1jHH_7lJtRWPEjzNW",
+      "spelling": "participate",
+      "add_date": "2026-12-19T05:07:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2126-11-24T16:00:00.000Z",
+      "last_response": "WELL_FAMILIAR",
+      "study_count": 1,
+      "tags": [
+        "WELL_FAMILIAR"
+      ]
+    },
+    {
+      "voc_id": "voc-8k7QARvUBu30CvihDCkJltElROJn38KYeuAQoo3wwtrSAiXMI88v3t4GMVFA35tu",
+      "spelling": "participant",
+      "add_date": "2026-12-19T05:07:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2027-01-07T16:00:00.000Z",
+      "last_response": "FAMILIAR",
+      "study_count": 1,
+      "tags": []
+    },
+    {
+      "voc_id": "voc-PETSVd4KLa3VM77IUNhyNkXLQsOsJIfGsMtbjzupJZeGZfDvkk79dNRji_L5kyI9",
+      "spelling": "participation",
+      "add_date": "2026-12-19T05:07:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2126-11-24T16:00:00.000Z",
+      "last_response": "WELL_FAMILIAR",
+      "study_count": 1,
+      "tags": [
+        "WELL_FAMILIAR"
+      ]
+    },
+    {
+      "voc_id": "voc-PETSVd4KLa3VM77IUNhyNql19WgmR_FZAfit1p4vHnYE7X1HjWBthZwi3A_LKEsw",
+      "spelling": "implement",
+      "add_date": "2026-12-19T05:07:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2026-12-19T16:00:00.000Z",
+      "last_response": "FORGET",
+      "study_count": 1,
+      "tags": []
+    },
+    {
+      "voc_id": "voc-PETSVd4KLa3VM77IUNhyNieWStgLq0qWHsMCyAgCcUePUWKkOiDD4aCJnmGd4R_M",
+      "spelling": "exert",
+      "add_date": "2026-12-19T05:07:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2026-12-19T16:00:00.000Z",
+      "last_response": "FORGET",
+      "study_count": 1,
+      "tags": []
+    },
+    {
+      "voc_id": "voc-ndhsXJAISWjpD3DbuJC0J5LjzxZC-qsEbrU4pGrYFlYOKUyEf4kZIHuZFCq2v0xq",
+      "spelling": "resort",
+      "add_date": "2026-12-19T05:07:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2026-12-19T16:00:00.000Z",
+      "last_response": "FORGET",
+      "study_count": 1,
+      "tags": []
+    },
+    {
+      "voc_id": "voc-PETSVd4KLa3VM77IUNhyNlX6Ea1N9gm6KdU_RFBEePa_Ga9y4fSozyx10Z1k55J8",
+      "spelling": "undertake",
+      "add_date": "2026-12-19T05:07:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2026-12-27T16:00:00.000Z",
+      "last_response": "FAMILIAR",
+      "study_count": 1,
+      "tags": []
+    },
+    {
+      "voc_id": "voc-YJVCXhHG7n4HN51N6lM2fdu51XlBbJAsu-IH2hAS_16y2uHcn53ov4ljWaP5XtiS",
+      "spelling": "exploitation",
+      "add_date": "2026-12-19T05:07:17.000Z",
+      "first_study_date": "2026-12-18T16:00:00.000Z",
+      "last_study_date": "2026-12-18T16:00:00.000Z",
+      "next_study_date": "2027-01-03T16:00:00.000Z",
+      "last_response": "FAMILIAR",
+      "study_count": 1,
+      "tags": []
+    }
+  ]
+}

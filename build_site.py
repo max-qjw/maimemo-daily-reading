@@ -203,7 +203,7 @@ def load_articles():
                 article["vocab_map"] = {v["word"].lower(): v for v in article["vocab"]}
             elif title.startswith("长难句"):
                 article["longsentence"] = clean_body(body)
-            elif "六级" in title and "仔细阅读" in title:
+            elif ("六级" in title and "仔细阅读" in title) or "阅读理解" in title:
                 article["questions"].extend(parse_single_questions(body))
             elif "新题型" in title or "七选五" in title:
                 article["sevenfive"] = parse_sevenfive(body)
@@ -305,13 +305,14 @@ def render_article(a: dict) -> str:
     if a["sevenfive"]:
         q = a["sevenfive"]
         opts = "".join(
-            f'<label class="opt"><input type="radio" name="q7-{date}" value="{k}"> <b>{k}.</b> {html_mod.escape(t)}</label>'
+            f'<label class="opt opt-pick" onclick="pickOption(this,\'{k}\')"><b>{k}.</b> {html_mod.escape(t)}</label>'
             for k, t in q["options"]
         )
         parts.append(f"""
-      <h2>考研新题型 · 七选五 <span class="h2-tip">按空号作答，如 1-C</span></h2>
+      <h2>考研新题型 · 七选五 <span class="h2-tip">点选项填入空格，也可直接输入字母（如 1-C）</span></h2>
       <div class="quiz multi" data-answer="{html_mod.escape(q['answer'])}" data-analysis="{html_mod.escape(q['analysis'])}">
         <p class="stem">{q['stem']}</p>
+        <div class="opt-hint">↓ 点一个选项，会自动填入下方第一个空；点空格可清除重填</div>
         {opts}
         <div class="blank-inputs">{render_blanks(q['answer'])}</div>
         <button class="check-btn" onclick="checkSevenFive(this)">提交答案</button>
@@ -399,6 +400,9 @@ code{background:var(--code,#f2f4f7);padding:2px 6px;border-radius:4px;font-size:
 .quiz .stem{font-weight:600;margin-bottom:10px}
 .opt{display:block;padding:7px 12px;margin:5px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:#fff;transition:.15s}
 .opt:hover{border-color:var(--blue)}
+.opt-pick{cursor:pointer;user-select:none}
+.opt-pick.picked{background:var(--blue-soft);border-color:var(--blue);box-shadow:inset 3px 0 0 var(--blue)}
+.opt-hint{font-size:12px;color:var(--muted);margin:2px 0 8px}
 .opt.correct{background:var(--ok-soft);border-color:var(--ok)}
 .opt.wrong{background:var(--accent-soft);border-color:var(--accent)}
 .quiz-result{margin-top:10px;font-size:14px;display:none}
@@ -472,7 +476,7 @@ function toast(msg){
 let curAudio=null, curBtn=null;
 function toggleAudio(btn,date){
   if(curAudio){curAudio.pause();curAudio=null;}
-  if(curBtn && curBtn!==btn){curBtn.textContent='▶ 播放朗读';}
+  if(curBtn && curBtn!==btn){curBtn.textContent='▶ 播放朗读';curBtn.dataset.playing='0';}
   if(btn.dataset.playing==='1'){
     btn.dataset.playing='0'; btn.textContent='▶ 播放朗读'; return;
   }
@@ -555,6 +559,25 @@ document.querySelectorAll('.quiz:not(.multi)').forEach(quiz=>{
       if(!ok) recordWrong(quiz.dataset.answer, quiz.dataset.analysis);
     });
   });
+});
+
+// ===== 七选五：点选项填入空格 =====
+function pickOption(el,k){
+  const quiz=el.closest('.quiz');
+  const blanks=[...quiz.querySelectorAll('.blank')];
+  const target=blanks.find(b=>!b.value.trim());
+  if(!target){toast('空格已填满，点空格可清除重填');return;}
+  target.value=k;
+  quiz.querySelectorAll('.opt-pick').forEach(o=>o.classList.remove('picked'));
+  el.classList.add('picked');
+  target.focus();
+}
+// 点已填的空格可清除；空格内容变化时移除选项高亮
+document.addEventListener('click',e=>{
+  if(e.target.classList && e.target.classList.contains('blank') && e.target.value.trim()){
+    e.target.value='';
+    e.target.closest('.quiz').querySelectorAll('.opt-pick').forEach(o=>o.classList.remove('picked'));
+  }
 });
 
 // ===== 七选五判分 =====

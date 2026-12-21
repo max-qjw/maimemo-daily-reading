@@ -68,6 +68,9 @@ code{background:var(--code,#f2f4f7);padding:2px 6px;border-radius:4px;font-size:
 .quiz .stem{font-weight:600;margin-bottom:10px}
 .opt{display:block;padding:7px 12px;margin:5px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:#fff;transition:.15s}
 .opt:hover{border-color:var(--blue)}
+.opt-pick{cursor:pointer;user-select:none}
+.opt-pick.picked{background:var(--blue-soft);border-color:var(--blue);box-shadow:inset 3px 0 0 var(--blue)}
+.opt-hint{font-size:12px;color:var(--muted);margin:2px 0 8px}
 .opt.correct{background:var(--ok-soft);border-color:var(--ok)}
 .opt.wrong{background:var(--accent-soft);border-color:var(--accent)}
 .quiz-result{margin-top:10px;font-size:14px;display:none}
@@ -163,10 +166,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px}
         <label class="opt"><input type="radio" name="q-2026-12-21-2" value="A"> <b>A.</b> Supportive</label><label class="opt"><input type="radio" name="q-2026-12-21-2" value="B"> <b>B.</b> Indifferent</label><label class="opt"><input type="radio" name="q-2026-12-21-2" value="C"> <b>C.</b> Concerned</label><label class="opt"><input type="radio" name="q-2026-12-21-2" value="D"> <b>D.</b> Ambiguous</label>
         <div class="quiz-result"></div>
       </div>
-      <h2>考研新题型 · 七选五 <span class="h2-tip">按空号作答，如 1-C</span></h2>
+      <h2>考研新题型 · 七选五 <span class="h2-tip">点选项填入空格，也可直接输入字母（如 1-C）</span></h2>
       <div class="quiz multi" data-answer="1-C,2-A,3-E,4-B,5-D" data-analysis="空1前讲&quot;倾听带来改变&quot;，C&quot;人们感到被倾听、参与意愿增强&quot;承接；空2后&quot;engagement rises&quot;，A&quot;认知成为自我实现的现实&quot;作总结；空3前&quot;长期改革&quot;，E&quot;结果是员工自我管理行为&quot;呼应 govern behavior；空4后&quot;握手比签字合同更有分量&quot;，B&quot;口头约定比合同更能传递信任&quot;契合；空5后&quot;人类操作者须理解算法局限&quot;，D&quot;技术成为日常运作中的沉默伙伴&quot;衔接。F、G 为干扰项。">
         <p class="stem">下面是一段关于职场沟通的论述，请从 A-G 中选出最合适的句子填入空白处。<br><br>When leaders exert real effort to listen, something subtle changes. ___1___ Others perceive the environment as fair, and their engagement rises. ___2___ This is why companies that implement such policies often undertake long-term reforms. ___3___<br><br>___4___ That is why a simple handshake, in some cultures, still carries more weight than a signed contract. Trust, once established, becomes the real currency of a team. Meanwhile, many firms now rely on automated tools to track performance. ___5___ Yet the human operator must understand the limits of an algorithm that functions as a decision-maker.</p>
-        <label class="opt"><input type="radio" name="q7-2026-12-21" value="A"> <b>A.</b> Perception, in this sense, becomes a self-fulfilling reality.</label><label class="opt"><input type="radio" name="q7-2026-12-21" value="B"> <b>B.</b> A simple verbal agreement can convey more trust than a contract.</label><label class="opt"><input type="radio" name="q7-2026-12-21" value="C"> <b>C.</b> People feel heard, and their willingness to participate grows.</label><label class="opt"><input type="radio" name="q7-2026-12-21" value="D"> <b>D.</b> Technology now operates as a silent partner in daily operation.</label><label class="opt"><input type="radio" name="q7-2026-12-21" value="E"> <b>E.</b> The result is a workforce that governs its own behavior.</label><label class="opt"><input type="radio" name="q7-2026-12-21" value="F"> <b>F.</b> Critics warn that excessive monitoring can slide into exploitation.</label><label class="opt"><input type="radio" name="q7-2026-12-21" value="G"> <b>G.</b> But many employees still resort to formal emails.</label>
+        <div class="opt-hint">↓ 点一个选项，会自动填入下方第一个空；点空格可清除重填</div>
+        <label class="opt opt-pick" onclick="pickOption(this,'A')"><b>A.</b> Perception, in this sense, becomes a self-fulfilling reality.</label><label class="opt opt-pick" onclick="pickOption(this,'B')"><b>B.</b> A simple verbal agreement can convey more trust than a contract.</label><label class="opt opt-pick" onclick="pickOption(this,'C')"><b>C.</b> People feel heard, and their willingness to participate grows.</label><label class="opt opt-pick" onclick="pickOption(this,'D')"><b>D.</b> Technology now operates as a silent partner in daily operation.</label><label class="opt opt-pick" onclick="pickOption(this,'E')"><b>E.</b> The result is a workforce that governs its own behavior.</label><label class="opt opt-pick" onclick="pickOption(this,'F')"><b>F.</b> Critics warn that excessive monitoring can slide into exploitation.</label><label class="opt opt-pick" onclick="pickOption(this,'G')"><b>G.</b> But many employees still resort to formal emails.</label>
         <div class="blank-inputs">1.<input maxlength="2" class="blank" data-n="1"> 2.<input maxlength="2" class="blank" data-n="2"> 3.<input maxlength="2" class="blank" data-n="3"> 4.<input maxlength="2" class="blank" data-n="4"> 5.<input maxlength="2" class="blank" data-n="5"></div>
         <button class="check-btn" onclick="checkSevenFive(this)">提交答案</button>
         <div class="quiz-result"></div>
@@ -203,7 +207,22 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px}
       </details><h2>长难句解析</h2><div class="body"><p><strong>原句</strong>：Researchers who dig into workplace dynamics have found that the values of an organization are embedded in its smallest habits — how meetings open, how feedback is requested, and how credit is shared.</p>
 <p><strong>结构</strong>：主干为 <code>Researchers have found that...</code>；<code>who dig into workplace dynamics</code> 为定语从句修饰 Researchers；<code>that</code> 引导宾语从句；破折号后三个 <code>how</code> 从句是同位语，具体解释 <code>smallest habits</code>。</p>
 <p><strong>译文</strong>：深入挖掘职场动态的研究者发现，一个组织的价值观根植于其最细微的习惯之中——会议如何开场、反馈如何被请求、功劳如何分配。</p>
-<hr /></div></article>
+<hr /></div><h2>六级仔细阅读 <span class="h2-tip">点击选项即时判分</span></h2>
+      <div class="quiz" data-answer="B" data-analysis="文中 &quot;a simple verbal agreement can convey more trust than a lengthy contract&quot;，口头约定传递的是信任。">
+        <p class="stem"><b>1.</b> According to the passage, what can a verbal agreement convey better than a contract?</p>
+        <label class="opt"><input type="radio" name="q-2026-12-20-0" value="A"> <b>A.</b> Legal protection</label><label class="opt"><input type="radio" name="q-2026-12-20-0" value="B"> <b>B.</b> Trust</label><label class="opt"><input type="radio" name="q-2026-12-20-0" value="C"> <b>C.</b> Speed</label><label class="opt"><input type="radio" name="q-2026-12-20-0" value="D"> <b>D.</b> Authority</label>
+        <div class="quiz-result"></div>
+      </div>
+      <div class="quiz" data-answer="C" data-analysis="文中 &quot;values of an organization are embedded in its smallest habits&quot;，价值观根植于细微习惯。">
+        <p class="stem"><b>2.</b> What does the author suggest about an organization&#x27;s values?</p>
+        <label class="opt"><input type="radio" name="q-2026-12-20-1" value="A"> <b>A.</b> They are written in handbooks.</label><label class="opt"><input type="radio" name="q-2026-12-20-1" value="B"> <b>B.</b> They depend on monitoring systems.</label><label class="opt"><input type="radio" name="q-2026-12-20-1" value="C"> <b>C.</b> They are rooted in small daily habits.</label><label class="opt"><input type="radio" name="q-2026-12-20-1" value="D"> <b>D.</b> They are shaped mainly by clients.</label>
+        <div class="quiz-result"></div>
+      </div>
+      <div class="quiz" data-answer="C" data-analysis="批评者 &quot;warn that excessive monitoring can slide into the exploitation of attention&quot;，warn 表明担忧态度。">
+        <p class="stem"><b>3.</b> What is the critics&#x27; attitude toward excessive monitoring?</p>
+        <label class="opt"><input type="radio" name="q-2026-12-20-2" value="A"> <b>A.</b> Supportive</label><label class="opt"><input type="radio" name="q-2026-12-20-2" value="B"> <b>B.</b> Indifferent</label><label class="opt"><input type="radio" name="q-2026-12-20-2" value="C"> <b>C.</b> Concerned</label><label class="opt"><input type="radio" name="q-2026-12-20-2" value="D"> <b>D.</b> Ambiguous</label>
+        <div class="quiz-result"></div>
+      </div></article>
   <footer>由墨墨背单词 Open API 自动生成 · 托管于 GitHub Pages · 学习数据保存在你的浏览器本地</footer>
 </div>
 <div id="toast" class="toast"></div>
@@ -232,7 +251,7 @@ function toast(msg){
 let curAudio=null, curBtn=null;
 function toggleAudio(btn,date){
   if(curAudio){curAudio.pause();curAudio=null;}
-  if(curBtn && curBtn!==btn){curBtn.textContent='▶ 播放朗读';}
+  if(curBtn && curBtn!==btn){curBtn.textContent='▶ 播放朗读';curBtn.dataset.playing='0';}
   if(btn.dataset.playing==='1'){
     btn.dataset.playing='0'; btn.textContent='▶ 播放朗读'; return;
   }
@@ -315,6 +334,25 @@ document.querySelectorAll('.quiz:not(.multi)').forEach(quiz=>{
       if(!ok) recordWrong(quiz.dataset.answer, quiz.dataset.analysis);
     });
   });
+});
+
+// ===== 七选五：点选项填入空格 =====
+function pickOption(el,k){
+  const quiz=el.closest('.quiz');
+  const blanks=[...quiz.querySelectorAll('.blank')];
+  const target=blanks.find(b=>!b.value.trim());
+  if(!target){toast('空格已填满，点空格可清除重填');return;}
+  target.value=k;
+  quiz.querySelectorAll('.opt-pick').forEach(o=>o.classList.remove('picked'));
+  el.classList.add('picked');
+  target.focus();
+}
+// 点已填的空格可清除；空格内容变化时移除选项高亮
+document.addEventListener('click',e=>{
+  if(e.target.classList && e.target.classList.contains('blank') && e.target.value.trim()){
+    e.target.value='';
+    e.target.closest('.quiz').querySelectorAll('.opt-pick').forEach(o=>o.classList.remove('picked'));
+  }
 });
 
 // ===== 七选五判分 =====

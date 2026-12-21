@@ -24,9 +24,11 @@
 
 4. **生成网页**：`python3 build_site.py` → 重新生成 `index.html`（含所有文章 + 交互功能）
 
-5. **推送**：`./push.sh "Daily reading $(date +%F)"` → GitHub Pages 自动更新
+5. **处理错词加回**：`python3 process_addback.py`（读 GitHub 上开放的「加回请求」Issue → 调墨墨 API 加回 → 留言并关闭）。没有请求时会提示"没有待处理的加回请求"，属正常。凭据：GitHub Token 在 `/root/.gh_token_classic`，墨墨 Token 在 `~/.zshenv`。
 
-6. **呈现**：用 present_files 展示 `index.html` 和当天文章 markdown，回复说明：复习词数、新词数、文章标题、网页地址 https://max-qjw.github.io/maimemo-daily-reading/ 、推送状态。
+6. **推送**：`./push.sh "Daily reading $(date +%F)"` → GitHub Pages 自动更新
+
+7. **呈现**：用 present_files 展示 `index.html` 和当天文章 markdown，回复说明：复习词数、新词数、文章标题、网页地址 https://max-qjw.github.io/maimemo-daily-reading/ 、推送状态、加回请求处理结果。
 
 ## 任何一步失败
 在结果里说明原因，但不影响其他步骤继续。凭据：墨墨 Token 在 `~/.zshenv`，GitHub Token 在 `/root/.gh_token_classic`。

@@ -420,9 +420,9 @@ def render_dashboard(articles) -> str:
     <div class="heat-title">学习打卡（有答题记录的天数会点亮）</div>
     <div class="heat" id="heatmap"></div>
     <div class="wordlist-box">
-      <div>📌 <b>错词复习清单</b>：点文章词汇表里的 ＋ 把没记住的词加入这里，然后一键加回墨墨。</div>
+      <div>📌 <b>错词复习清单</b>：点文章词汇表里的 ＋ 收藏没记住的词，然后提交加回请求，次日自动加入墨墨。</div>
       <div class="words" id="wordlist">（空）</div>
-      <button onclick="addBackToMaimemo()" style="background:var(--ok)">✓ 一键加回墨墨</button>
+      <button onclick="submitAddback()" style="background:var(--ok)">✓ 提交加回请求</button>
       <button onclick="copyWordlist()">复制清单</button>
       <button onclick="clearWordlist()" style="background:#95a5a6">清空</button>
       <div id="addback-result" style="margin-top:8px;font-size:13px"></div>
@@ -475,7 +475,6 @@ function getJSON(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e
 function setJSON(k,v){localStorage.setItem(k,JSON.stringify(v));}
 
 // ===== 错词清单（存 spelling + voc_id）=====
-const MAIMEMO_TOKEN = ''; // 浏览器直连被墨墨服务端禁止，改用代理/复制清单
 function getWords(){return getJSON('memo_words',[]);} // [{w,id}]
 function addWord(w,vid,btn){
   w=w.replace('🔊','').trim();
@@ -499,33 +498,22 @@ function copyWordlist(){
   const text='把这几个词加回墨墨复习计划：'+arr.map(x=>x.w).join('、');
   navigator.clipboard.writeText(text).then(()=>toast('已复制')).catch(()=>toast('复制失败，请手动选择'));
 }
-// ===== 一键加回墨墨（浏览器直接调 Open API）=====
-async function addBackToMaimemo(){
+// ===== 提交加回请求（生成预填 GitHub Issue，无需 Token）=====
+function submitAddback(){
   const arr=getWords();
   const box=document.getElementById('addback-result');
   if(!arr.length){toast('清单是空的，先点几个 ＋');return;}
   const withId=arr.filter(x=>x.id);
-  if(!withId.length){box.innerHTML='<span style="color:var(--accent)">清单里的词没有词ID，无法自动加回，请用「复制清单」。</span>';return;}
-  box.innerHTML='正在加回 '+withId.length+' 个词…';
-  try{
-    const res=await fetch('https://open.maimemo.com/open/api/v1/study/add_words',{
-      method:'POST',
-      headers:{'Authorization':'Bearer '+MAIMEMO_TOKEN,'Content-Type':'application/json'},
-      body:JSON.stringify({words:withId.map(x=>({id:x.id})),advance:false})
-    });
-    const d=await res.json();
-    if(d.success){
-      const n=(d.data&&d.data.added_count)||0;
-      box.innerHTML='<span style="color:var(--ok)">✓ 成功加回 '+n+' 个新词到墨墨计划（已在计划中的词不会重复添加）。</span>';
-      toast('加回完成：'+n+' 个词');
-      setJSON('memo_words',[]);renderWordlist();
-      document.querySelectorAll('.add-btn').forEach(b=>{b.classList.remove('added');b.textContent='＋';});
-    }else{
-      box.innerHTML='<span style="color:var(--accent)">加回失败：'+(d.message||JSON.stringify(d.errors||d))+'</span>';
-    }
-  }catch(e){
-    box.innerHTML='<span style="color:var(--accent)">网络错误：'+e.message+'</span>';
-  }
+  if(!withId.length){box.innerHTML='<span style="color:var(--accent)">清单里的词没有词ID，请用「复制清单」。</span>';return;}
+  const date=new Date().toISOString().slice(0,10);
+  const title='加回请求 '+date;
+  const body='以下单词加回墨墨复习计划（请勿修改 -v- 行）：\n\n'
+    +withId.map(x=>'-v- '+x.w+' | '+x.id).join('\n')
+    +'\n\n（由每日阅读网页生成，定时任务会自动处理并关闭本 Issue）';
+  const url='https://github.com/max-qjw/maimemo-daily-reading/issues/new'
+    +'?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
+  box.innerHTML='<span style="color:var(--blue)">已打开 GitHub 提交页，点「Submit new issue」即可；次日自动加回并关闭。</span>';
+  window.open(url,'_blank');
 }
 function clearWordlist(){
   if(!confirm('清空错词清单？'))return;

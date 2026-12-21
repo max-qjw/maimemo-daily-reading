@@ -1,3 +1,5 @@
 plan.html
 maimemo-articles/
 maimemo-mail.mjs
+__pycache__/
+*.pyc

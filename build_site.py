@@ -96,7 +96,7 @@ def parse_sevenfive(body: str):
         elif not s.startswith("<!--") and not set(s) <= {"-"}:
             stem_lines.append(s)
     return {
-        "stem": " ".join(stem_lines[:2]),
+        "stem": "<br><br>".join(html_mod.escape(s) for s in stem_lines),
         "options": options,
         "answer": ans_m.group(1).strip() if ans_m else "",
         "analysis": ana_m.group(1).strip() if ana_m else "",
@@ -311,7 +311,7 @@ def render_article(a: dict) -> str:
         parts.append(f"""
       <h2>考研新题型 · 七选五 <span class="h2-tip">按空号作答，如 1-C</span></h2>
       <div class="quiz multi" data-answer="{html_mod.escape(q['answer'])}" data-analysis="{html_mod.escape(q['analysis'])}">
-        <p class="stem">{html_mod.escape(q['stem'])}</p>
+        <p class="stem">{q['stem']}</p>
         {opts}
         <div class="blank-inputs">{render_blanks(q['answer'])}</div>
         <button class="check-btn" onclick="checkSevenFive(this)">提交答案</button>

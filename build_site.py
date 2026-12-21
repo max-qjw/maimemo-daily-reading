@@ -8,7 +8,6 @@ GitHub Pages 自动更新。功能：
   - 交互题（点击判分 + 解析）
   - 译文 / 翻译折叠
   - 核心词汇表（熟词僻义 / 词根词缀）
-  - 写作句型
   - 点词发音 + 释义（Web Speech API + 词汇表数据）
   - 错词加回清单（localStorage + 一键复制）
   - 错题本 + 正确率统计（localStorage）
@@ -80,16 +79,25 @@ def parse_single_questions(body: str):
 
 
 def parse_sevenfive(body: str):
-    """解析考研七选五：整块作为一道多选题。"""
+    """解析考研七选五：整块作为一道多选题。
+    选项兼容两种写法：`- A. xxx` 与 `A. xxx`（后者为文章常用格式）。
+    """
     ans_m = re.search(r"<!--\s*ANSWER:\s*(.+?)\s*-->", body)
     ana_m = re.search(r"<!--\s*ANALYSIS:\s*(.+?)\s*-->", body)
-    options = re.findall(r"(?m)^-\s+([A-G])\.\s*(.+)$", body)
-    stem_lines = [ln.strip() for ln in body.splitlines()
-                  if ln.strip() and not ln.strip().startswith("-")
-                  and not ln.strip().startswith("<!--")]
+    opt_re = re.compile(r"^\s*-?\s*([A-G])\.\s+(.+)$")
+    options, stem_lines = [], []
+    for ln in body.splitlines():
+        s = ln.strip()
+        if not s:
+            continue
+        m = opt_re.match(s)
+        if m:
+            options.append((m.group(1).strip(), m.group(2).strip()))
+        elif not s.startswith("<!--") and not set(s) <= {"-"}:
+            stem_lines.append(s)
     return {
-        "stem": " ".join(stem_lines[:3]),
-        "options": [(o[0].strip(), o[1].strip()) for o in options],
+        "stem": " ".join(stem_lines[:2]),
+        "options": options,
         "answer": ans_m.group(1).strip() if ans_m else "",
         "analysis": ana_m.group(1).strip() if ana_m else "",
     }
@@ -168,7 +176,6 @@ def load_articles():
             "vocab": [],
             "translation": "",
             "longsentence": "",
-            "patterns": "",
             "questions": [],
             "sevenfive": None,
             "translation_exercise": None,
@@ -183,8 +190,6 @@ def load_articles():
                 article["vocab_map"] = {v["word"].lower(): v for v in article["vocab"]}
             elif title.startswith("长难句"):
                 article["longsentence"] = clean_body(body)
-            elif title.startswith("写作句型"):
-                article["patterns"] = clean_body(body)
             elif "六级" in title and "仔细阅读" in title:
                 article["questions"].extend(parse_single_questions(body))
             elif "新题型" in title or "七选五" in title:
@@ -267,10 +272,6 @@ def render_article(a: dict) -> str:
     # 长难句
     if a["longsentence"]:
         parts.append(f'<h2>长难句解析</h2><div class="body">{a["longsentence"]}</div>')
-
-    # 写作句型
-    if a["patterns"]:
-        parts.append(f'<h2>写作句型 <span class="h2-tip">背下来直接套用</span></h2><div class="body patterns">{a["patterns"]}</div>')
 
     # 六级交互题（每题独立区块）
     if a["questions"]:
@@ -381,7 +382,6 @@ th{background:var(--brand);color:#fff;font-weight:600;white-space:nowrap}
 tr:nth-child(even) td{background:#fafbfc}
 td:first-child{white-space:nowrap}
 code{background:var(--code,#f2f4f7);padding:2px 6px;border-radius:4px;font-size:12px}
-.patterns blockquote{border-left:3px solid var(--gold);background:#fdf9e8;margin:10px 0;padding:8px 14px;color:#5d4d00}
 .quiz{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
 .quiz .stem{font-weight:600;margin-bottom:10px}
 .opt{display:block;padding:7px 12px;margin:5px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:#fff;transition:.15s}

@@ -261,7 +261,7 @@ function getJSON(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e
 function setJSON(k,v){localStorage.setItem(k,JSON.stringify(v));}
 
 // ===== 错词清单（存 spelling + voc_id）=====
-const MAIMEMO_TOKEN = '7cdc5014fc42a21d0a08999afe2302141dbfab39d57ce673a1cef05afe84ffda';
+const MAIMEMO_TOKEN = ''; // 浏览器直连被墨墨服务端禁止，改用代理/复制清单
 function getWords(){return getJSON('memo_words',[]);} // [{w,id}]
 function addWord(w,vid,btn){
   w=w.replace('🔊','').trim();

@@ -475,7 +475,7 @@ function getJSON(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e
 function setJSON(k,v){localStorage.setItem(k,JSON.stringify(v));}
 
 // ===== 错词清单（存 spelling + voc_id）=====
-const MAIMEMO_TOKEN = '__MAIMEMO_TOKEN__';
+const MAIMEMO_TOKEN = ''; // 浏览器直连被墨墨服务端禁止，改用代理/复制清单
 function getWords(){return getJSON('memo_words',[]);} // [{w,id}]
 function addWord(w,vid,btn){
   w=w.replace('🔊','').trim();
@@ -659,12 +659,9 @@ def build():
 </body>
 </html>
 """
-    # 注入墨墨 Token（用户已同意公开，用于网页端一键加回）
-    token = os.environ.get("MAIMEMO_TOKEN", "")
-    doc = doc.replace("__MAIMEMO_TOKEN__", token)
     with open(OUTPUT, "w", encoding="utf-8") as f:
         f.write(doc)
-    print(f"已生成 {OUTPUT}（{total} 篇文章，{len(doc)} 字节，Token {'已' if token else '未'}注入）")
+    print(f"已生成 {OUTPUT}（{total} 篇文章，{len(doc)} 字节）")
 
 
 if __name__ == "__main__":
